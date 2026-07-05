@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+yt-dlp
+trafilatura
+python-slugify
+httpx
