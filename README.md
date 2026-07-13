@@ -2,11 +2,33 @@
 
 **Share a link from your phone. Get clean Markdown in your knowledge vault.**
 
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3-3776ab?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-uvicorn-009688?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-single_VPS-4a5568?style=flat-square&logo=linux&logoColor=white">
+  <img alt="Storage" src="https://img.shields.io/badge/storage-git_+_Markdown-2f855a?style=flat-square&logo=markdown&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-4a5568?style=flat-square">
+</p>
+
 Vault Capture is the ingestion side of a personal knowledge pipeline: an iOS Share
 Sheet shortcut posts a URL to a small FastAPI service on your own server, which
 detects the platform, pulls the real content (text, caption, or audio for later
 transcription), and writes a normalized Markdown file into a git-backed vault —
 ready for a downstream enrichment pipeline to pick up.
+
+It feeds **[vault-triage](https://github.com/Enrique-Omen/vault-triage)**, which classifies and
+enriches whatever lands here. Together they have processed **500+ items unattended.**
+
+## Why it exists
+
+Read-later apps hold your knowledge hostage: the content lives in someone else's database, in a
+format you can't grep, behind an API that can disappear. Bookmarking a thread also doesn't capture
+it — the tweet gets deleted, the reel gets taken down, and the bookmark rots into a dead link.
+
+Vault Capture takes the opposite position: **capture the content, not the URL.** One tap in the iOS
+Share Sheet, and the actual text (or the audio, transcribed downstream) becomes a plain Markdown
+file in a git repo you own. No database, no lock-in, no rotting links — just files you can grep,
+diff and back up like any other code.
 
 ## What it does
 
@@ -72,8 +94,6 @@ header and the shared URL as the body.
 ## Notes on scope
 
 This repo only does capture and extraction. Classification, enrichment, and
-notifications happen downstream in the companion **vault-triage** pipeline, which
-reads from the same `vault/inbox/` directory this service writes to.
-
----
-Built with Claude Code.
+notifications happen downstream in the companion
+**[vault-triage](https://github.com/Enrique-Omen/vault-triage)** pipeline, which reads from the
+same `vault/inbox/` directory this service writes to.
